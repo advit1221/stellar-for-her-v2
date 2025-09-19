@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Romantic Universe Design System - Advit & Trisha
+All colors MUST be HSL. Romantic lavender, beige, and dreamy pastels.
+*/
+
+@layer base {
+  :root {
+    /* Romantic Color Palette */
+    --background: 240 15% 5%;
+    --foreground: 330 15% 95%;
+
+    --card: 240 20% 8%;
+    --card-foreground: 330 15% 95%;
+
+    --popover: 240 20% 8%;
+    --popover-foreground: 330 15% 95%;
+
+    --primary: 267 83% 85%; /* Lavender */
+    --primary-foreground: 240 15% 5%;
+
+    --secondary: 45 25% 85%; /* Beige */
+    --secondary-foreground: 240 15% 5%;
+
+    --muted: 240 15% 15%;
+    --muted-foreground: 330 10% 70%;
+
+    --accent: 315 100% 90%; /* Soft Pink */
+    --accent-foreground: 240 15% 5%;
+
+    --romantic: 267 83% 85%; /* Primary Lavender */
+    --romantic-glow: 267 100% 90%; /* Lighter Lavender */
+    --dreamy: 45 25% 85%; /* Beige */
+    --starlight: 60 100% 95%; /* Warm White */
+    --magic: 315 100% 85%; /* Pink */
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 330 15% 95%;
+
+    --border: 240 15% 20%;
+    --input: 240 15% 15%;
+    --ring: 267 83% 85%;
+
+    --radius: 1rem;
+
+    /* Gradients */
+    --gradient-romantic: linear-gradient(135deg, hsl(var(--romantic)), hsl(var(--magic)));
+    --gradient-starry: linear-gradient(180deg, hsl(240 15% 5%), hsl(240 25% 8%));
+    --gradient-dreamy: linear-gradient(45deg, hsl(var(--dreamy)), hsl(var(--romantic-glow)));
+    --gradient-glow: radial-gradient(circle, hsl(var(--romantic-glow) / 0.3), transparent);
+
+    /* Shadows & Glows */
+    --shadow-romantic: 0 20px 60px -10px hsl(var(--romantic) / 0.4);
+    --shadow-magic: 0 0 40px hsl(var(--magic) / 0.3);
+    --glow-star: 0 0 20px hsl(var(--starlight) / 0.8);
+    --glow-lavender: 0 0 30px hsl(var(--romantic) / 0.6);
+
+    /* Animations */
+    --transition-romantic: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-dreamy: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Light mode variations for romantic theme */
+  .light {
+    --background: 330 30% 98%;
+    --foreground: 240 15% 10%;
+    --card: 330 20% 95%;
+    --card-foreground: 240 15% 10%;
+    --primary: 267 83% 65%;
+    --romantic: 267 83% 65%;
+    --dreamy: 45 25% 75%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-romantic {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-dreamy {
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .gradient-romantic {
+    background: var(--gradient-romantic);
+  }
+
+  .gradient-starry {
+    background: var(--gradient-starry);
+  }
+
+  .glow-romantic {
+    box-shadow: var(--glow-lavender);
+  }
+
+  .glow-star {
+    box-shadow: var(--glow-star);
+  }
+
+  .transition-romantic {
+    transition: var(--transition-romantic);
+  }
+
+  .transition-dreamy {
+    transition: var(--transition-dreamy);
+  }
+}
+
+/* Romantic Animations */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bloom {
+  from {
+    transform: scale(0.8) rotate(-5deg);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--romantic) / 0.3); }
+  50% { box-shadow: 0 0 40px hsl(var(--romantic) / 0.6); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  10% { transform: scale(1.05); }
+  20% { transform: scale(1); }
+  30% { transform: scale(1.05); }
+  40% { transform: scale(1); }
+}
+
+@keyframes heartbeat-fast {
+  0%, 100% { transform: scale(1); }
+  5% { transform: scale(1.08); }
+  10% { transform: scale(1); }
+  15% { transform: scale(1.08); }
+  20% { transform: scale(1); }
+}
+
+@layer utilities {
+  .animate-twinkle { animation: twinkle 2s ease-in-out infinite; }
+  .animate-float { animation: float 3s ease-in-out infinite; }
+  .animate-fade-in-up { animation: fadeInUp 0.8s ease-out; }
+  .animate-bloom { animation: bloom 0.5s ease-out; }
+  .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+  .animate-heartbeat { animation: heartbeat 2s ease-in-out infinite; }
+  .animate-heartbeat-fast { animation: heartbeat-fast 1s ease-in-out infinite; }
+  
+  .delay-100 { animation-delay: 0.1s; }
+  .delay-200 { animation-delay: 0.2s; }
+  .delay-300 { animation-delay: 0.3s; }
+  .delay-500 { animation-delay: 0.5s; }
+  .delay-700 { animation-delay: 0.7s; }
+}
